@@ -488,19 +488,16 @@ function initFAQToggle() {
 
 window.toggleFAQ = function (element) {
   const faqItem = element.closest(".faq-item");
-  const answer = faqItem.querySelector(".faq-answer");
   const isOpen = faqItem.classList.contains("active");
 
   // Close all other FAQ items
   document.querySelectorAll(".faq-item").forEach((item) => {
     item.classList.remove("active");
-    item.querySelector(".faq-answer").style.display = "none";
   });
 
   // Toggle current item
   if (!isOpen) {
     faqItem.classList.add("active");
-    answer.style.display = "block";
   }
 };
 
@@ -727,3 +724,5 @@ window.scrollToApplication = function () {
     console.error("Application section not found");
   }
 };
+
+initFAQToggle();
